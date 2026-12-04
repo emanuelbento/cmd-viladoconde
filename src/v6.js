@@ -22,7 +22,7 @@ $$("[data-filter]").forEach(f0=>{if(f0.closest("[data-cases-index]"))return;
   /* substitui o grupo por uma cópia limpa: nenhum script antigo fica preso aos botões */
   const f=f0.cloneNode(false);f0.replaceWith(f);if(all.size<2){f.remove();return}
   const btn=(k,l,n,on)=>`<button type="button" class="filter_btn" data-k="${k.replace(/"/g,"&quot;")}" aria-pressed="${on}">${l}<sup>${n}</sup></button>`;
-  f.innerHTML=btn("*","Todas",items.length,true)+[...all].sort((a,b)=>b[1]-a[1]).map(([k,n])=>btn(k,k,n,false)).join("")+'<button type="button" class="filter_clear" hidden>Limpar</button>';
+  f.innerHTML=btn("*","Todos",items.length,true)+[...all].sort((a,b)=>b[1]-a[1]).map(([k,n])=>btn(k,k,n,false)).join("")+'<button type="button" class="filter_clear" hidden>Limpar</button>';
   f.setAttribute("aria-label",(f.getAttribute("aria-label")||"Filtrar")+", pode escolher várias");
   const on=new Set(),bs=$$(".filter_btn",f),clr=$(".filter_clear",f);
   const apply=()=>{bs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k==="*"?on.size===0:on.has(b.dataset.k))));clr.hidden=on.size<2;
