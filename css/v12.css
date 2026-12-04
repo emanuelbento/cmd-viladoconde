@@ -1,0 +1,10 @@
+/* v12 (dez 2026): retratos redondos enquadrados pelo topo, como no Figma */
+.hero_avatar,.manifesto_portrait,.info_card-photo,.prof_img{object-position:50% 0%!important}
+
+/* Resumo da marcação (passo 4): o email não parte a meio e o Alterar nunca sai da linha */
+.review_val{overflow-wrap:break-word}
+.review_row button{white-space:nowrap}
+@media (max-width:767px){
+  .review_row{grid-template-columns:minmax(0,1fr) auto;row-gap:.375rem}
+  .review_key{grid-column:1/-1}
+}
