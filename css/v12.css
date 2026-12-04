@@ -50,3 +50,5 @@
 [data-opt-esp].choice_grid{grid-template-columns:1fr!important}
 [data-opt-esp] .choice>span{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:1rem}
 [data-opt-esp] .choice>span small{margin:0!important;white-space:nowrap}
+/* Hero: «Centro Médico e Dentário de» + «Vila do Conde» com espaço de palavra, não o gap do flex */
+.hero_top .text-eyebrow>.hide-mobile-portrait{margin-right:-.4em}
