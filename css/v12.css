@@ -13,8 +13,6 @@
 [data-espd-quote]:has([data-q="text"].w-dyn-bind-empty),[data-espd-faq]:has([data-faq].w-dyn-bind-empty){display:none}
 [data-espd-quote]{position:relative;padding:2rem 0 2rem 1.75rem;border-left:2px solid var(--_base-color---brand--coral)}
 [data-espd-quote] [data-q="text"]{margin:0;font-family:var(--_typography---font--primary);font-weight:300;font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.15;letter-spacing:-.01em;color:var(--_base-color---brand--tinta);text-wrap:balance}
-[data-espd-quote] [data-q="text"]::before{content:"\201C"}
-[data-espd-quote] [data-q="text"]::after{content:"\201D"}
 [data-espd-quote] [data-q="author"]{margin:1rem 0 0;font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--_base-color---support--muted)}
 [data-faq] h3{margin:0;padding:1.5rem 0 .5rem;border-top:1px solid rgba(106,68,49,.14);font-family:var(--_typography---font--secondary,inherit);font-size:1.0625rem;font-weight:600;line-height:1.35;color:var(--_base-color---brand--tinta)}
 [data-faq] h3:first-child{border-top:0;padding-top:.25rem}
@@ -27,4 +25,4 @@
 
 /* Perfil: formação numa linha por item; linhas opcionais vazias escondidas */
 [data-med-opt="formacao"]{white-space:pre-line}
-.med_fact:has([data-med-opt].w-dyn-bind-empty){display:none}
+.med_fact:has([data-med-opt].w-dyn-bind-empty),.med_fact:has([data-med-cedula].w-dyn-bind-empty){display:none}
