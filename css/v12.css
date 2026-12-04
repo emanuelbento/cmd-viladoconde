@@ -26,3 +26,20 @@
 /* Perfil: formação numa linha por item; linhas opcionais vazias escondidas */
 [data-med-opt="formacao"]{white-space:pre-line}
 .med_fact:has([data-med-opt].w-dyn-bind-empty),.med_fact:has([data-med-cedula].w-dyn-bind-empty){display:none}
+
+/* Casos: ver mais casos (o script mostra 6 de cada vez) */
+.cases_grid-wrap .w-dyn-item.is-more-hidden{display:none!important}
+.cases_more{display:flex;justify-content:center;margin-top:3rem}
+.cases_more[hidden]{display:none}
+
+/* Índice de casos: etiquetas coral e duração em versaletes, como no Figma */
+.cases-index_meta .cases-index_tag{background:rgba(234,111,78,.12);box-shadow:none;color:var(--_base-color---brand--borgonha);font-size:.75rem;font-weight:600;letter-spacing:.0625rem;text-transform:uppercase;padding:.375rem .75rem}
+.cases-index_meta .cases-index_dur{font-size:.75rem;font-weight:600;letter-spacing:.125rem;text-transform:uppercase;color:var(--_base-color---support--muted)}
+
+/* Política e páginas legais: secção atual mais evidente, números em coral */
+.legal_toc-link{position:relative;transition:color .3s,font-weight .3s}
+.legal_toc-num,.legal_toc-link[aria-current] .legal_toc-num{color:var(--_base-color---brand--coral)!important}
+.legal_toc-link:not([aria-current]) .legal_toc-num{opacity:.6}
+.legal_toc-link[aria-current]{color:var(--_base-color---brand--tinta);font-weight:600}
+.legal_toc-link::before{content:"";position:absolute;left:-1rem;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--_base-color---brand--coral);transform:scale(0);transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.legal_toc-link[aria-current]::before{transform:scale(1)}
