@@ -52,3 +52,5 @@
 [data-opt-esp] .choice>span small{margin:0!important;white-space:nowrap}
 /* Hero: «Centro Médico e Dentário de» + «Vila do Conde» com espaço de palavra, não o gap do flex */
 .hero_top .text-eyebrow>.hide-mobile-portrait{margin-right:-.4em}
+/* Loader: nome completo em duas linhas equilibradas no mobile */
+.loader_meta>span:first-child{text-wrap:balance}
