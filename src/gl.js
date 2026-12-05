@@ -71,5 +71,7 @@ requestAnimationFrame(loop);
 const start=()=>{window.gsap?gsap.to(st,{r:1.2,duration:2.8,ease:"power2.inOut",delay:.2}):(st.r=1.2)};
 window.cmdReady?start():document.addEventListener("cmd:ready",start,{once:true});
 setTimeout(()=>{st.r<.01&&start()},4500)};
-document.readyState==="loading"?document.addEventListener("DOMContentLoaded",run):run();
+/* O WebGL arranca quando o browser fica livre: o primeiro ecrã aparece sem esperar por ele (o SVG estático do Designer cobre esse instante) */
+const idle=()=>("requestIdleCallback" in window?requestIdleCallback(run,{timeout:1500}):setTimeout(run,300));
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",idle):idle();
 })();

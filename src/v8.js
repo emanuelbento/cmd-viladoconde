@@ -106,7 +106,9 @@ $$("[data-testimonial-wrap]").forEach(wrap=>{const list=$("[data-testimonial-lis
 (()=>{const pi=$(".cases-index_preview-inner");if(!pi)return;
   const rows=$$(".cases-index_row");const pick=r=>{const a=$(".cases-index_img-a",r),b=$(".cases-index_img-b",r);const s=x=>x&&x.getAttribute("src")&&!/placeholder/i.test(x.getAttribute("src"))?(x.currentSrc||x.src):"";return[s(a),s(b)]};
   /* pré-carrega para a imagem aparecer no primeiro hover */
-  rows.forEach(r=>pick(r).forEach(u=>{if(u){const i=new Image;i.src=u}}));
+  /* só em ecrãs com cursor e só quando o cursor se aproxima da lista: no mobile não há hover e estas imagens nunca são pedidas */
+  const list=rows[0]&&rows[0].closest(".cases-index_list");let pre=false;const preload=()=>{if(pre)return;pre=true;rows.forEach(r=>pick(r).forEach(u=>{if(u){const i=new Image;i.decoding="async";i.src=u}}))};
+  if(list&&matchMedia("(hover:hover) and (pointer:fine)").matches)list.addEventListener("pointerenter",preload,{once:true});
   new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(!(n instanceof HTMLElement)||!n.classList.contains("cpv"))return;
     const r=$(".cases-index_row.is-active");if(!r)return;const[a,b]=pick(r);if(!a)return;
     n.classList.add("has-img");const ba=n.classList.contains("is-ba")&&b;
