@@ -61,4 +61,8 @@ html.is-loading:not([data-wf-page="6af2063a689a6d2fd579733f"]),html.is-loading:n
 html{font-feature-settings:"lnum" 1}
 /* Filtros: espaço reservado antes do JS (sem saltos de layout) e, no mobile, uma só linha deslizável em vez de 5 linhas de etiquetas */
 [data-filter]{min-height:2.625rem}
-@media (max-width:767px){[data-filter]{flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:2rem}[data-filter]::-webkit-scrollbar{display:none}[data-filter] .filter_btn,[data-filter] .filter_clear{flex:0 0 auto}}
+@media (max-width:767px){[data-filter]{flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}[data-filter].is-end{-webkit-mask-image:none;mask-image:none}[data-filter]::-webkit-scrollbar{display:none}[data-filter]::after{content:"";flex:0 0 1px}[data-filter] .filter_btn,[data-filter] .filter_clear{flex:0 0 auto;scroll-snap-align:start}}
+
+/* Índice de casos da Home: o fundo do hover sai das margens como na lista de especialidades, o número e a seta deixam de encostar */
+@media (min-width:768px){.cases-index_row::before{left:-2rem!important;right:-2rem!important}}
+@media (max-width:767px){.team_bar [data-filter]{min-width:0;flex:1 1 auto}}

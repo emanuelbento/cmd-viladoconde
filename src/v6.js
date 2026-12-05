@@ -24,6 +24,8 @@ $$("[data-filter]").forEach(f0=>{if(f0.closest("[data-cases-index]"))return;
   const btn=(k,l,n,on)=>`<button type="button" class="filter_btn" data-k="${k.replace(/"/g,"&quot;")}" aria-pressed="${on}">${l}<sup>${n}</sup></button>`;
   f.innerHTML=btn("*","Todos",items.length,true)+[...all].sort((a,b)=>b[1]-a[1]).map(([k,n])=>btn(k,k,n,false)).join("")+'<button type="button" class="filter_clear" hidden>Limpar</button>';
   f.setAttribute("aria-label",(f.getAttribute("aria-label")||"Filtrar")+", pode escolher várias");
+  /* no mobile é uma linha deslizável: o Lenis não pode apanhar o gesto horizontal e o esbatimento sai quando se chega ao fim */
+  f.setAttribute("data-lenis-prevent","");const edge=()=>f.classList.toggle("is-end",f.scrollLeft+f.clientWidth>=f.scrollWidth-4);f.addEventListener("scroll",edge,{passive:true});addEventListener("resize",edge);requestAnimationFrame(edge);
   const on=new Set(),bs=$$(".filter_btn",f),clr=$(".filter_clear",f);
   const apply=()=>{bs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k==="*"?on.size===0:on.has(b.dataset.k))));clr.hidden=on.size<2;
     const show=items.filter(i=>!on.size||keys(i).some(k=>on.has(k)));
