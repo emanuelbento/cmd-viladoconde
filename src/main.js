@@ -98,5 +98,8 @@ function start() {
   else addEventListener("load", requestRefresh, { once: true });
 }
 
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
-else start();
+// TEMPORÁRIO durante a migração: o interruptor ?next=1 escolhe entre o código antigo e este.
+if (window.CMD_NEXT !== false) {
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+  else start();
+}
