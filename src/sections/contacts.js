@@ -20,47 +20,18 @@ export function initContacts() {
   );
 }
 
-/* ---------- Perguntas frequentes: uma aberta de cada vez, com altura animada ---------- */
+/* ---------- Perguntas frequentes: uma aberta de cada vez ---------- */
 
 function initFaq() {
   const list = $("[data-faq]");
   if (!list) return;
   const items = $$(".faq_item", list);
-  const DURATION = 0.7;
-
   const setOpen = (item, open) => {
     item.classList.toggle("is-open", open);
+    item.open = open;
     $("summary", item).setAttribute("aria-expanded", open);
-    const answer = $(".faq_a", item);
-    if (!motionOK()) {
-      item.open = open;
-      return requestRefresh();
-    }
-    gsap.killTweensOf(answer);
-    if (open) {
-      const from = item.open ? answer.offsetHeight : 0;
-      item.open = true;
-      gsap.fromTo(answer, { height: from }, { height: "auto", duration: DURATION, ease: "expo.out", clearProps: "height", onComplete: requestRefresh });
-    } else {
-      gsap.fromTo(
-        answer,
-        { height: answer.offsetHeight },
-        {
-          height: 0,
-          duration: DURATION,
-          ease: "expo.out",
-          onComplete: () => {
-            if (!item.classList.contains("is-open")) {
-              item.open = false;
-              gsap.set(answer, { clearProps: "height" });
-            }
-            requestRefresh();
-          },
-        },
-      );
-    }
+    requestRefresh();
   };
-
   items.forEach((item) => {
     item.classList.toggle("is-open", item.open);
     $("summary", item).addEventListener("click", (e) => {
