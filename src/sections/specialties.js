@@ -22,9 +22,24 @@ export function initSpecialtiesList() {
   const select = (btn) => {
     const mode = btn.dataset.viewBtn;
     if (view.dataset.view === mode) return;
-    view.dataset.view = mode;
-    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-    requestRefresh();
+    const apply = () => {
+      view.dataset.view = mode;
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    };
+    // O Flip (carregado só nesta página) leva cada cartão da posição antiga para a nova.
+    const Flip = window.Flip;
+    if (!motionOK() || !Flip || !list) {
+      apply();
+      return requestRefresh();
+    }
+    gsap.registerPlugin(Flip);
+    const texts = $$(".esp_num,.esp_name,.esp_desc,.esp_arrow", list);
+    gsap.killTweensOf(texts);
+    const state = Flip.getState([...$$(".esp_item", list), ...$$(".esp_media", list)], { props: "borderRadius" });
+    apply();
+    gsap.set(texts, { autoAlpha: 0 });
+    Flip.from(state, { duration: 0.9, ease: "expo.inOut", nested: true, absolute: false, onComplete: requestRefresh });
+    gsap.to(texts, { autoAlpha: 1, duration: 0.5, stagger: 0.012, delay: 0.6, ease: "power1.out" });
   };
   buttons.forEach((btn) => {
     btn.addEventListener("click", () => select(btn));

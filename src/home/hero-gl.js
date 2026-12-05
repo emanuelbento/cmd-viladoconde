@@ -216,7 +216,7 @@ function run(host) {
   const startReveal = () => {
     if (revealed) return;
     revealed = true;
-    if (gsap) gsap.to(reveal, { r: 1.2, duration: 2.8, ease: "power2.inOut", delay: 0.2 });
+    if (gsap) gsap.to(reveal, { r: 1.2, duration: 1.8, ease: "power2.inOut" });
     else reveal.r = 1.2;
   };
   onReady(startReveal);

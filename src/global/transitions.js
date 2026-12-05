@@ -155,11 +155,11 @@ function playLoader(loader) {
         startScroll();
       },
     })
-    .fromTo(mono, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "expo.inOut" })
-    .to(counter, { v: 100, duration: 0.9, ease: "expo.inOut", onUpdate: () => (count.textContent = Math.round(counter.v)) }, 0)
-    .to(mono, { scale: 0.9, autoAlpha: 0, duration: 0.35, ease: "power2.in" }, "+=.05")
-    .to(loader, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.7, ease: "expo.inOut" }, "-=.15")
-    .add(markReady, "-=.55");
+    .fromTo(mono, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "expo.inOut" })
+    .to(counter, { v: 100, duration: 0.6, ease: "expo.inOut", onUpdate: () => (count.textContent = Math.round(counter.v)) }, 0)
+    .to(mono, { scale: 0.9, autoAlpha: 0, duration: 0.25, ease: "power2.in" })
+    .to(loader, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.55, ease: "expo.inOut" }, "-=.1")
+    .add(markReady, "-=.45");
 }
 
 function playEnter(curtain, paint) {
