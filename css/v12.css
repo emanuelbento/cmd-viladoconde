@@ -66,3 +66,9 @@ html{font-feature-settings:"lnum" 1}
 /* Índice de casos da Home: o fundo do hover sai das margens como na lista de especialidades, o número e a seta deixam de encostar */
 @media (min-width:768px){.cases-index_row::before{left:-2rem!important;right:-2rem!important}}
 @media (max-width:767px){.team_bar [data-filter]{min-width:0;flex:1 1 auto}}
+/* contraste AA: estados inativos escurecem pela cor, não pela opacidade */
+.signature_node .signature_desc{opacity:1;color:var(--_base-color---support--muted);transition:color .6s}
+.signature_node.is-on .signature_desc{color:var(--_base-color---support--castanho)}
+.section_team .team-arc_item:not(.is-active) .team-card_meta{opacity:1}
+.section_team .team-arc_item .team-card_name{transition:color .5s}
+.section_team .team-arc_item:not(.is-active) .team-card_name{color:var(--_base-color---support--muted)}
