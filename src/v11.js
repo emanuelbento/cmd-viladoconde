@@ -67,7 +67,11 @@ $$("[data-visit-map]").forEach(m=>{
       else cv.style.opacity=1;
       zb.addEventListener("click",e=>{const b=e.target.closest("[data-z]");if(!b)return;const z=+b.dataset.z;z?map.easeTo({zoom:map.getZoom()+z,duration:A?500:0}):map.easeTo({...end,duration:A?1200:0})})});
   });
-  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();init()}},{rootMargin:"200px 0px"});io.observe(m);
+  // O mapa interativo (MapLibre, ~800 KB) só arranca quando está perto do ecrã E a pessoa já interagiu com a página: até lá fica a ilustração estática.
+  let seen=false,woke=false,done=false;const go=()=>{if(seen&&woke&&!done){done=true;init()}};
+  const wake=()=>{woke=true;["pointermove","pointerdown","keydown","wheel","touchstart","scroll"].forEach(t=>removeEventListener(t,wake,true));go()};
+  ["pointermove","pointerdown","keydown","wheel","touchstart","scroll"].forEach(t=>addEventListener(t,wake,{capture:true,passive:true}));
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();seen=true;go()}},{rootMargin:"200px 0px"});io.observe(m);
 });
 
 /* ---------- 2. Especialidade: casos clínicos desta área ---------- */
