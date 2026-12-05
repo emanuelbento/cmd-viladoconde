@@ -57,3 +57,5 @@
 /* Loader só na Home: nas outras páginas a primeira visita mostra logo o conteúdo */
 html.is-loading:not([data-wf-page="6af2063a689a6d2fd579733f"]) .loader_component{display:none!important}
 html.is-loading:not([data-wf-page="6af2063a689a6d2fd579733f"]),html.is-loading:not([data-wf-page="6af2063a689a6d2fd579733f"]) body{overflow:visible!important}
+/* Raleway alojada no site (variável 100 a 900): algarismos alinhados em todo o lado */
+html{font-feature-settings:"lnum" 1}
