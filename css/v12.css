@@ -54,3 +54,6 @@
 .hero_top .text-eyebrow>.hide-mobile-portrait{margin-right:-.4em}
 /* Loader: nome completo em duas linhas equilibradas no mobile */
 .loader_meta>span:first-child{text-wrap:balance}
+/* Loader só na Home: nas outras páginas a primeira visita mostra logo o conteúdo */
+html.is-loading:not([data-wf-page="6af2063a689a6d2fd579733f"]) .loader_component{display:none!important}
+html.is-loading:not([data-wf-page="6af2063a689a6d2fd579733f"]),html.is-loading:not([data-wf-page="6af2063a689a6d2fd579733f"]) body{overflow:visible!important}
