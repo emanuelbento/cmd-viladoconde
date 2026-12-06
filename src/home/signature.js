@@ -3,7 +3,7 @@
 // O traço é uma curva suave (Catmull-Rom convertida em Bézier) que passa pelos pontos de cada especialidade.
 
 import { $, $$, pad2 } from "../lib/dom.js";
-import { gsap, ScrollTrigger, motionOK, MQ, whenNear } from "../lib/motion.js";
+import { gsap, ScrollTrigger, motionOK, MQ, whenNear, SCRUB } from "../lib/motion.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const SAMPLES_PER_SEGMENT = 32;
@@ -181,7 +181,7 @@ function setup(section) {
         pin: $("[data-sig-pin]", section),
         start: "top top",
         end: () => "+=" + distance(),
-        scrub: 0.8,
+        scrub: SCRUB,
         invalidateOnRefresh: true,
         onUpdate: update,
         onRefresh: relayout,

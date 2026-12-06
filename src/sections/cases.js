@@ -2,7 +2,7 @@
 // (comparador antes e depois, percurso por etapas, bloco "seguinte").
 
 import { $, $$, pageSlug } from "../lib/dom.js";
-import { gsap, ScrollTrigger, motionOK, withMotion } from "../lib/motion.js";
+import { gsap, ScrollTrigger, motionOK, withMotion, SCRUB } from "../lib/motion.js";
 
 /* ---------- Listagem: visual de cada cartão ---------- */
 
@@ -181,7 +181,7 @@ export function initJourneys() {
             trigger: list,
             start: () => `top+=${ys[0]} center`,
             end: () => `top+=${ys[ys.length - 1]} center`,
-            scrub: 0.4,
+            scrub: SCRUB,
             onRefreshInit: measure,
           },
         },

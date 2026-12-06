@@ -2,7 +2,7 @@
 // parallax da hero, linha do CTA, manifesto e footer. Tudo dentro de gsap.matchMedia (reduced motion).
 
 import { $, $$ } from "../lib/dom.js";
-import { gsap, SplitText, withMotion } from "../lib/motion.js";
+import { gsap, SplitText, withMotion, SCRUB } from "../lib/motion.js";
 
 const EXPO = "expo.out";
 
@@ -28,7 +28,7 @@ function initSectionArcs() {
       path.setAttribute("d", state.p >= 1 ? "" : `M0 101 L0 100 Q50 ${y} 100 100 L100 101 Z`);
     };
     draw();
-    gsap.to(state, { p: 1, ease: "none", onUpdate: draw, scrollTrigger: { trigger: arc.parentElement, start: "bottom bottom", end: "bottom 45%", scrub: 0.4 } });
+    gsap.to(state, { p: 1, ease: "none", onUpdate: draw, scrollTrigger: { trigger: arc.parentElement, start: "bottom bottom", end: "bottom 45%", scrub: SCRUB } });
   });
 }
 
@@ -60,7 +60,7 @@ function initHeadingReveals() {
 function initHeroParallax() {
   const hero = $("[data-hero]");
   if (!hero) return;
-  const scrub = { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 };
+  const scrub = { trigger: hero, start: "top top", end: "bottom top", scrub: SCRUB };
   const masks = $$(".hero_line-mask", hero);
   [-5, 7, -3].forEach((x, i) => masks[i] && gsap.to(masks[i], { xPercent: x, ease: "none", scrollTrigger: scrub }));
   const bottom = $(".hero_bottom", hero);
@@ -75,7 +75,7 @@ function initCtaLine() {
   gsap.fromTo(
     line,
     { strokeDasharray: length, strokeDashoffset: length },
-    { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: line.closest("section"), start: "top 80%", end: "bottom 75%", scrub: true } },
+    { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: line.closest("section"), start: "top 80%", end: "bottom 75%", scrub: SCRUB } },
   );
 }
 
@@ -92,7 +92,7 @@ function initManifesto() {
       gsap.fromTo(
         self.words,
         { opacity: 0.5 },
-        { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: text, start: "top 82%", end: "bottom 45%", scrub: 0.6 } },
+        { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: text, start: "top 82%", end: "bottom 45%", scrub: SCRUB } },
       ),
   });
   gsap.from($$(".manifesto_portrait", root), { scale: 0.6, autoAlpha: 0, duration: 1, stagger: 0.1, ease: EXPO, scrollTrigger: { trigger: root, start: "top 55%", once: true } });
@@ -108,6 +108,6 @@ function initFooter() {
     gsap.fromTo(
       mark.querySelector("svg") || mark,
       { yPercent: 18 },
-      { yPercent: 0, ease: "none", scrollTrigger: { trigger: mark.closest("footer") || mark.parentElement, start: "top bottom", end: "bottom bottom", scrub: 0.8 } },
+      { yPercent: 0, ease: "none", scrollTrigger: { trigger: mark.closest("footer") || mark.parentElement, start: "top bottom", end: "bottom bottom", scrub: SCRUB } },
     );
 }

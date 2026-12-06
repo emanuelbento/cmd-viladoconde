@@ -20,6 +20,12 @@ export const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matc
 
 export const isPhone = () => matchMedia("(max-width: 767px)").matches;
 
+/**
+ * Scrub preso ao scroll. O Lenis já suaviza o scroll; um scrub numérico por cima
+ * acrescenta um segundo atraso e as animações ficam a arrastar atrás da página.
+ */
+export const SCRUB = true;
+
 export const MQ = {
   motion: "(prefers-reduced-motion: no-preference)",
   desktop: "(min-width: 992px)",
@@ -88,6 +94,9 @@ let refreshTimer = 0;
 export function requestRefresh() {
   clearTimeout(refreshTimer);
   refreshTimer = setTimeout(() => {
+    // Um refresh mede a página inteira: a meio de um gesto de scroll dá um solavanco.
+    // Os triggers novos já se medem sozinhos ao nascer, por isso este pode esperar pela pausa.
+    if (lenis && lenis.isScrolling) return requestRefresh();
     if (lenis) lenis.resize();
     if (!ScrollTrigger) return;
     ScrollTrigger.sort();
