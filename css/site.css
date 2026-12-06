@@ -195,6 +195,9 @@ body {
 a[href^="tel:"] {
   font-variant-numeric: lining-nums tabular-nums;
 }
+.tnum {
+  font-variant-numeric: lining-nums tabular-nums;
+}
 p {
   margin-top: 0;
   margin-bottom: 0;
@@ -1297,6 +1300,9 @@ html {
   font-weight: 500;
 }
 .review_key {
+  font-weight: 500;
+}
+.label {
   font-weight: 500;
 }
 .book_head-title span,
@@ -4323,10 +4329,4 @@ a[href*="emanuelbento.pt"] {
     content: "";
     flex: 0 0 1px;
   }
-} /*  ---------- Outros ----------  */
-.tnum {
-  font-variant-numeric: lining-nums tabular-nums;
-}
-.label {
-  font-weight: 500;
 }
