@@ -13,7 +13,8 @@ npx --yes esbuild@0.28.2 src/main.js \
 
 node -e "new Function(require('fs').readFileSync('dist/cmd.js','utf8'));console.log('cmd.js: sintaxe ok')"
 
-cat css/v05-booking.css css/v6.css css/v7.css css/v8.css css/v9.css css/v10.css css/v11.css css/v12.css \
+# CSS: estilos de página, globais, componentes e Home, pela ordem da cascata.
+cat css/src/1*.css css/src/2*.css css/v05-booking.css css/v6.css css/v7.css css/v8.css css/v9.css css/v10.css css/v11.css css/v12.css css/src/4*.css \
   | tr '\n' ' ' | sed 's#/\*[^*]*\*\+\([^/*][^*]*\*\+\)*/##g; s/  */ /g' > dist/site.css
 
 wc -c dist/cmd.js dist/site.css

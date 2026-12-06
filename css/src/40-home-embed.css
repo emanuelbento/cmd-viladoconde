@@ -1,0 +1,85 @@
+.text-eyebrow::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--_base-color---brand--coral)}
+.tag.is-soft{background:rgba(234,111,78,.12)}
+.tag.is-dark{background:rgba(243,234,228,.1)}
+.link-arrow{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .5s cubic-bezier(.16,1,.3,1)}
+.link-arrow:hover{background-size:0 1px;background-position:100% 100%}
+.link-arrow svg{transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.link-arrow:hover svg{transform:translateX(4px)}
+.section_team{background:var(--_base-color---support--marfim)}
+.team-card_photo{background:var(--_base-color---support--nude)}
+.team-card_photo img{transform:scale(1.001);transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.team-card_component:hover .team-card_photo img{transform:scale(1.06)}
+.team-card_tag.tag{color:var(--_base-color---brand--tinta);background:rgba(255,253,251,.92)}
+.section_hero{padding-top:clamp(1.5rem,4vw,3.5rem);min-height:calc(100svh - 5rem)}
+.hero_avatar{box-shadow:0 0 0 3px var(--_base-color---brand--branco);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.hero_avatar+.hero_avatar{margin-left:-.7rem}
+.hero_direction:hover .hero_avatar:first-child{transform:translateX(-4px)}
+.hero_direction:hover .hero_avatar+.hero_avatar{transform:translateX(4px)}
+.hero_pill{background:var(--_base-color---support--nude);transition:width .9s cubic-bezier(.16,1,.3,1)}
+.hero_pill img{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.hero_pill:hover{width:2.6em}
+.hero_pill:hover img{transform:scale(1.08)}
+.hero_chip{box-shadow:inset 0 0 0 1px rgba(106,68,49,.14);isolation:isolate;transition:color .45s cubic-bezier(.16,1,.3,1),box-shadow .45s}
+.hero_chip::before{content:"";position:absolute;inset:0;background:var(--_base-color---brand--borgonha);border-radius:inherit;transform:scale(.6);opacity:0;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .35s;z-index:-1}
+.hero_chip svg{width:0;opacity:0;transition:width .45s cubic-bezier(.16,1,.3,1),opacity .3s}
+.hero_chip:hover,.hero_chip:focus-visible{color:var(--_base-color---brand--branco);box-shadow:none}
+.hero_chip:hover::before,.hero_chip:focus-visible::before{transform:scale(1);opacity:1}
+.hero_chip:hover svg,.hero_chip:focus-visible svg{width:16px;opacity:1}
+.hero_chip[data-estado="Brevemente"]{color:var(--_base-color---support--muted);cursor:default;pointer-events:none;background:repeating-linear-gradient(-45deg,transparent 0 6px,rgba(106,68,49,.05) 6px 12px)}
+.hero_chip[data-estado="Brevemente"]::before,.hero_chip[data-estado="Brevemente"] svg{display:none}
+.hero_chip[data-estado="Brevemente"] .hero_chip-soon{display:inline}
+.hero_wave path{fill:none;stroke:currentColor;stroke-width:1.4;vector-effect:non-scaling-stroke}
+.signature_base{fill:none;stroke:rgba(194,99,76,.18);stroke-width:1.4;stroke-dasharray:2 6;vector-effect:non-scaling-stroke}
+.signature_path{fill:none;stroke:var(--_base-color---brand--coral);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.signature_dot{flex:none;background:var(--_base-color---support--marfim);box-shadow:inset 0 0 0 1.5px var(--_base-color---brand--coral);transition:background .5s,transform .7s cubic-bezier(.16,1,.3,1)}
+.signature_dot::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid var(--_base-color---brand--coral);opacity:0;transform:scale(.5);transition:opacity .5s,transform .8s cubic-bezier(.16,1,.3,1)}
+.signature_node.is-on .signature_dot{background:var(--_base-color---brand--coral);transform:scale(1.15)}
+.signature_node.is-on .signature_dot::after{opacity:.45;transform:scale(1)}
+.signature_num{font-variant-numeric:tabular-nums}
+.signature_name{transition:color .5s}
+.signature_desc{transition:opacity .6s}
+.signature_node.is-on .signature_desc{opacity:1}
+.signature_more{transform:translateX(-6px);transition:opacity .4s,transform .5s cubic-bezier(.16,1,.3,1)}
+.signature_node:hover .signature_more,.signature_node:focus-visible .signature_more{opacity:1;transform:none}
+.signature_node:hover .signature_name{color:var(--_base-color---support--terracota)}
+.signature_node[data-estado="Brevemente"] .signature_soon{display:inline-flex}
+.signature_mono svg{width:100%;height:auto}
+.section_percursos .heading-style-h2{color:var(--_base-color---brand--branco)}
+.section_percursos .text-eyebrow,.section_percursos .link-arrow{color:var(--_base-color---brand--salmao)}
+.percursos_tabs{scrollbar-width:none}
+.percursos_tabs::-webkit-scrollbar{display:none}
+.percursos_tab{background:none;border:0;cursor:pointer;font-family:inherit;transition:color .4s}
+.percursos_tab span{font-size:.75rem;font-variant-numeric:tabular-nums}
+.percursos_tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--_base-color---brand--coral);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.percursos_tab:hover{color:var(--_base-color---support--marfim)}
+.percursos_tab[aria-selected="true"]{color:var(--_base-color---brand--branco)}
+.percursos_tab[aria-selected="true"]::after{transform:scaleX(1)}
+.percursos_panel{outline:none}
+.percursos_meta{display:flex;flex-wrap:wrap;gap:.45em}
+[data-pex-ready] .percursos_item:not(.is-active){display:none}
+.percursos_dot{box-shadow:inset 0 0 0 1.5px rgba(243,234,228,.35);transition:background .4s,box-shadow .4s}
+.percursos_dot::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid var(--_base-color---brand--coral);opacity:0;transform:scale(.5);transition:opacity .5s,transform .8s cubic-bezier(.16,1,.3,1)}
+.percursos_step.is-on .percursos_dot{background:var(--_base-color---brand--coral);box-shadow:none}
+.percursos_step.is-on .percursos_dot::after{opacity:.5;transform:scale(1)}
+.percursos_step.is-last .percursos_card{background:linear-gradient(160deg,rgba(234,111,78,.22),rgba(234,111,78,.06)),#3A2A22}
+.percursos_when{font-variant-numeric:tabular-nums}
+.arc_transition svg{display:block;width:100%;height:100%}
+.arc_transition path{fill:currentColor}
+.team-arc_component{--cw:min(19rem,64vw);--step:15;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.team-arc_component.is-grabbing{cursor:grabbing}
+.team-arc_list{height:calc(var(--cw) * 1.62)}
+.team-arc_item{width:var(--cw);margin-left:calc(var(--cw) / -2);transform-origin:50% 420%;will-change:transform}
+.team-arc_item:not(.is-active) .team-card_meta{opacity:.45;transition:opacity .5s}
+.team-arc_item a,.team-arc_item img{-webkit-user-drag:none}
+.team-arc_button{background:none;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(106,68,49,.14);place-items:center;transition:background .35s,color .35s}
+.team-arc_button:hover{background:var(--_base-color---brand--tinta);color:var(--_base-color---brand--branco)}
+.team-arc_button.is-prev svg{transform:rotate(180deg)}
+.team-arc_dots button{width:.6rem;height:.6rem;padding:0;border:0;border-radius:50%;background:var(--_base-color---support--bege);transition:background .3s,transform .4s cubic-bezier(.16,1,.3,1)}
+.team-arc_dots button[aria-current="true"]{background:var(--_base-color---brand--coral);transform:scale(1.35)}
+.team-arc_count{font-variant-numeric:tabular-nums}
+.hero_chips-item,.team-arc_wrapper{display:contents}
+.signature_nodes .w-dyn-empty,.hero_chips-wrapper .w-dyn-empty{display:none}
+@media(min-width:992px){.signature_panel.is-intro + .signature_nodes .signature_item:first-child > .signature_node{margin-left:9vw}.signature_item:nth-child(odd) > .signature_node{justify-content:flex-end;padding-bottom:calc(52vh - 8px)}.signature_item:nth-child(odd) > .signature_node .signature_dot{order:9;margin-top:.9rem}.signature_item:nth-child(even) > .signature_node{padding-top:calc(58vh - 8px)}.signature_item:nth-child(even) > .signature_node .signature_dot{margin-bottom:.4rem}}
+@media(max-width:991px){.signature_node .signature_dot{position:absolute;top:.35rem;left:.4rem}.signature_item:nth-child(even) > .signature_node .signature_dot{left:1.35rem}.signature_more{transform:none}}
+@media(min-width:768px){.percursos_steps{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}.percursos_line{right:calc(100% / var(--n,4) - 7px)}}
+@media (prefers-reduced-motion:reduce){.hero_pill,.hero_chip,.signature_dot,.percursos_tab::after{transition:none}}

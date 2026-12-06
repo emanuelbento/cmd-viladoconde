@@ -1,0 +1,1 @@
+[data-hero] :has(> .hero_title){container-type:inline-size}[data-hero] .hero_title{font-size:min(10.95cqi,137px)!important}
