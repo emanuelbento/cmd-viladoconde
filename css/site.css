@@ -382,9 +382,19 @@ html {
 .nav_logo:hover {
   transform: scale(1.04);
 }
+/* A navbar é sticky e ocupa espaço na página. Ao encolher (5,25rem para 4,25rem), a margem cresce
+   na mesma medida e ao mesmo ritmo: a altura total fica igual e o conteúdo não salta debaixo do scroll. */
+.nav_component {
+  transition:
+    top 0.6s var(--ease-out),
+    margin-bottom 0.6s var(--ease-out);
+}
 @media (min-width: 992px) {
   .nav_component.is-scrolled .nav_inner {
     height: 4.25rem;
+  }
+  .nav_component.is-scrolled {
+    margin-bottom: 1rem;
   }
 }
 .nav_link-text::after {
